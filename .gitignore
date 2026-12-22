@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE & OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Large model weights & training artifacts (not tracked in Git)
+models/*
+!models/README.txt
+checkpoints/**/*.safetensors
+checkpoints/**/*.pt
+checkpoints/**/*.bin
+data/
+logs/
+_diag/
+
+# Generated videos & temporary frames (keep curated demo assets under assets/)
+output/
+output_camera/*.mp4
+output_camera/frames/
+*.mp4
+*.avi
+*.mov
+scripts/smoke_render.png

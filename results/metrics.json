@@ -1,0 +1,27 @@
+{
+  "sharpness_generated": {
+    "shutter_c-1.00": 7.3,
+    "shutter_c+0.00": 2.0,
+    "shutter_c+1.00": 1.27,
+    "aperture_c-1.00": 1204.07,
+    "aperture_c+0.00": 21.44,
+    "aperture_c+1.00": 20.72
+  },
+  "sharpness_ground_truth_aperture": {
+    "c-1.00": 1506.2,
+    "c-0.50": 47.2,
+    "c+0.00": 125.4,
+    "c+0.50": 47.2,
+    "c+1.00": 66.2
+  },
+  "final_loss": {
+    "shutter": {
+      "train": 0.0064,
+      "eval": 0.0107
+    },
+    "aperture": {
+      "train": 0.0506,
+      "eval": 0.0488
+    }
+  }
+}

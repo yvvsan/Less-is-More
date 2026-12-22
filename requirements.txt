@@ -1,0 +1,20 @@
+# Install PyTorch with CUDA first, e.g. for CUDA 12.4:
+#   pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cu124
+
+diffusers==0.40.0
+transformers==5.17.0
+accelerate==1.15.0
+peft==0.21.0
+safetensors
+huggingface_hub
+einops
+ftfy
+sentencepiece
+opencv-python
+imageio
+imageio-ffmpeg
+modelscope
+numpy
+
+# Optional: 8-bit AdamW optimizer for lower VRAM usage on 12GB GPUs
+# bitsandbytes
