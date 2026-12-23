@@ -6,7 +6,8 @@ import cv2
 import numpy as np
 import torch
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
 
 
 def sharpness(frames_uint8):
@@ -54,10 +55,11 @@ def test_renderers():
     assert s_deep > s_shallow, "大光圈应比小光圈更模糊"
 
     # 保存对比图便于目测
+    out_img = ROOT / "smoke_render.png"
     grid = np.concatenate([sharp[12], blur[12], deep[12], shallow[12]], axis=1)
-    cv2.imwrite(str(Path(__file__).resolve().parent / "smoke_render.png"), cv2.cvtColor(grid, cv2.COLOR_RGB2BGR))
+    cv2.imwrite(str(out_img), cv2.cvtColor(grid, cv2.COLOR_RGB2BGR))
     print("[OK] make_data 渲染器正确（清晰度梯度方向符合预期）", flush=True)
-    print("  对比图: smoke_render.png (左→右: shutter清晰/快门模糊/aperture清晰/aperture散景)", flush=True)
+    print(f"  对比图: {out_img.name} (左→右: shutter清晰/快门模糊/aperture清晰/aperture散景)", flush=True)
 
 
 if __name__ == "__main__":
