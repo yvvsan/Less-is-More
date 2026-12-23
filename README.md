@@ -124,8 +124,8 @@ LisM/
 ├── assets/                       # README 展示用实测对比图与深度图
 ├── results/                      # 生成式实验报告与实测指标 JSON
 ├── output_camera/                # Route A 后处理实验报告
-├── models/                       # 预训练权重占位说明（约 27GB，需自行下载）
-├── checkpoints/                  # 训练权重输出目录与说明
+├── models/                       # 预训练权重占位说明（约 27GB，未随 Git 托管，需自行下载）
+├── checkpoints/                  # 微调权重输出目录与说明（二进制权重未随 Git 托管，需按 5.3 节本地训练产出）
 ├── requirements.txt              # Python 依赖清单
 └── LICENSE                       # MIT License
 ```
@@ -176,6 +176,8 @@ python scripts/verify_model.py
 ```
 
 ### 5.3 生成式全流程（合成数据 → 微调 → 推理 → 评估）
+
+> **权重说明**：本仓库仅托管代码、实验报告与对比展示图，不包含 `models/`（27GB 主干权重）及 `checkpoints/` 下的 `.safetensors` / `conditioning.pt` 微调权重。执行第 3 步条件推理前，请先完成第 1–2 步生成合成数据并微调产出权重；若仅想快速验证代码与真实视频效果，可直接运行 `python scripts/smoke_test.py` 或下方第 5.4 节 Route A 后处理管线。
 
 ```bash
 # 1. 生成合成训练数据并预缓存 latent 与文本嵌入（各 200 条）

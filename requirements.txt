@@ -16,5 +16,6 @@ imageio-ffmpeg
 modelscope
 numpy
 
-# Optional: 8-bit AdamW optimizer for lower VRAM usage on 12GB GPUs
-# bitsandbytes
+# Strongly recommended for 12GB VRAM training (8-bit AdamW optimizer;
+# train.py automatically falls back to standard AdamW if not installed, at higher VRAM usage):
+# bitsandbytes>=0.43.0
